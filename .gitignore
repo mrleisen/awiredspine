@@ -16,5 +16,9 @@ pubspec.lock
 *.iws
 .idea/
 
-# Source audio + CD Baby masters (large, not part of the site)
-/assets/audio/
+# Release catalog: masters, source MP3s, videos, canvases (large, not part of the site)
+/assets/catalog/
+
+# Routine video generator work dir (masters, chunks, renders)
+/tools/routine-video/work/
+/tools/please-video/work/
