@@ -43,6 +43,7 @@ The Dart side is **structure only** — it emits HTML. All styling, interactivit
 - **Change nocturne sentences** → edit the `data-lines` attribute on the `.nocturne` div in `lib/app.dart` (pipe-separated; `...` is a valid pause line).
 - **Change visuals/animations** → `web/style.css` (most things) or `web/hero.js` (the canvas field).
 - **Change page structure / SEO / `<head>`** → `lib/app.dart` for body, `lib/main.server.dart` for `<head>`/meta.
+- **Album covers** → generative, drawn by `assets/catalog/_cover-source/cover.html` and rendered with `tools/cover/render.sh`. Read `assets/catalog/_cover-source/README.md` first: it records how each cover was made and the idea behind it.
 
 ### Cache-busting
 
