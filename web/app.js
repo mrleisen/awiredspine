@@ -4,8 +4,7 @@ const SPOTIFY_ARTIST = 'https://open.spotify.com/artist/0MqExRl9ITgoQdbi3kObYW';
 const RELEASES = [
   {
     id: 'atone', cat: 'AWS-004', num: '04',
-    // TODO(Rafael): subtítulo de Atone (las otras: 'Insistence as composition.', 'Loops, drift, and the long walk home.').
-    title: 'ATONE', sub: '',
+    title: 'ATONE', sub: 'Atone, A tone, a-tone, a ton e.',
     type: 'ALBUM', year: '2026', tag: 'SOON',
     // Closes the trilogy (Routine, Please, Please!!!, Atone). Not out yet: no
     // player until it is live. Then add embed/spotify/spotifyEmbed/tracks/

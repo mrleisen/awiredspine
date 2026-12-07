@@ -124,7 +124,7 @@ void main() {
       ),
       Component.element(
         tag: 'script',
-        attributes: {'src': 'app.js?v=9', 'defer': ''},
+        attributes: {'src': 'app.js?v=10', 'defer': ''},
       ),
     ],
     body: App(),
