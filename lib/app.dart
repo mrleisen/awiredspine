@@ -144,7 +144,7 @@ class App extends StatelessComponent {
           span([]),
         ],
       ),
-      // app.js populates this list client-side with the three releases.
+      // app.js populates this list client-side with the releases.
       ol(id: 'rel-list', classes: 'rel-list', []),
       p(classes: 'releases__note', [
         text(

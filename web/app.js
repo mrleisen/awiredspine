@@ -3,6 +3,16 @@ const SPOTIFY_ARTIST = 'https://open.spotify.com/artist/0MqExRl9ITgoQdbi3kObYW';
 
 const RELEASES = [
   {
+    id: 'atone', cat: 'AWS-004', num: '04',
+    // TODO(Rafael): subtítulo de Atone (las otras: 'Insistence as composition.', 'Loops, drift, and the long walk home.').
+    title: 'ATONE', sub: '',
+    type: 'ALBUM', year: '2026', tag: 'SOON',
+    // Closes the trilogy (Routine, Please, Please!!!, Atone). Not out yet: no
+    // player until it is live. Then add embed/spotify/spotifyEmbed/tracks/
+    // spotifyTracks as in the records below and move the LATEST tag here.
+    fallback: 'https://soundcloud.com/awiredspine'
+  },
+  {
     id: 'please', cat: 'AWS-003', num: '03',
     title: 'PLEASE, PLEASE!!!', sub: 'Insistence as composition.',
     type: 'ALBUM', year: '2012', tag: 'LATEST',
@@ -48,7 +58,9 @@ const list = document.getElementById('rel-list');
 if (list){
   RELEASES.forEach((r) => {
     const li = document.createElement('li');
-    li.className = 'rel';
+    // A record that is not out yet has no player: no toggle, nothing to open.
+    const playable = Boolean(r.spotifyEmbed || r.embed);
+    li.className = playable ? 'rel' : 'rel rel--soon';
     li.dataset.id = r.id;
     li.innerHTML = `
       <div class="rel__cat">${r.cat}</div>
@@ -58,14 +70,14 @@ if (list){
       </div>
       <div class="rel__format">${r.type}</div>
       <div class="rel__year">${r.year}</div>
-      <div class="rel__toggle" aria-label="Toggle player">+</div>
+      ${playable ? `<div class="rel__toggle" aria-label="Toggle player">+</div>
       <div class="rel__player" aria-hidden="true">
         <iframe loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" data-src="${r.spotifyEmbed || r.embed}"></iframe>
         <div class="rel__caption">${r.spotify
           ? `Listen on <a href="${r.spotify}" target="_blank" rel="noopener">Spotify ↗</a> · Also free on <a href="${r.fallback}" target="_blank" rel="noopener">SoundCloud ↗</a>`
           : `Can't see the player? Listen on <a href="${r.fallback}" target="_blank" rel="noopener">soundcloud.com/awiredspine ↗</a> · Coming to <a href="${SPOTIFY_ARTIST}" target="_blank" rel="noopener">Spotify ↗</a>`}
         </div>
-      </div>
+      </div>` : '<div></div>'}
     `;
     list.appendChild(li);
   });
@@ -80,7 +92,7 @@ if (list){
   // Expand the latest release on load so the player is ready.
   const latest = list.querySelector('.rel') &&
     (list.querySelector('.rel[data-id="' +
-       (cued || RELEASES.find(r => r.tag === 'LATEST') || RELEASES[0]).id + '"]'));
+       (cued || RELEASES.find(r => r.tag === 'LATEST') || RELEASES.find(r => r.spotifyEmbed || r.embed)).id + '"]'));
   if(latest){
     latest.classList.add('is-open');
     const iframe = latest.querySelector('iframe');
@@ -100,7 +112,7 @@ if (list){
 
   list.addEventListener('click', (e) => {
     const li = e.target.closest('.rel');
-    if(!li) return;
+    if(!li || li.classList.contains('rel--soon')) return;
     const wasOpen = li.classList.contains('is-open');
     list.querySelectorAll('.rel.is-open').forEach(n => {
       n.classList.remove('is-open');
