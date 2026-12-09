@@ -17,7 +17,8 @@ pubspec.lock
 .idea/
 
 # Local only, never in git (this repo is public): only what the website needs is tracked.
-# Release catalog, cover template, social plan, avatars, video/cover/social tools, distribution notes.
+# Release catalog, cover template, avatars, video/cover/social tools, and every doc in docs/ except the README logos.
 /assets/
 /tools/
-/docs/DISTRIBUTION.md
+/docs/*
+!/docs/logo-*.svg
